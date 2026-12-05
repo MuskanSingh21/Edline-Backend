@@ -9,7 +9,7 @@ export const DbConnection = async () => {
     try {
         let isConnected = false;
         do{
-            const connection = await mongoose.connect(config.MONGODB_URI!);
+            const connection = await mongoose.connect(config.MONGODB_URI!,{dbName:"edline"});
             log.info(`Mongodb connection stablish successfully`);
             log.info(`connection host is : ${connection.connection.host}`);
             isConnected = true;
