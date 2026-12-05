@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/index.js",
+    "start": "node -r module-alias/register dist/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -17,15 +17,34 @@
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "_moduleAliases": {
+    "@": "dist"
+  },
   "devDependencies": {
     "@babel/core": "^8.1.5",
     "@babel/eslint-parser": "^8.1.5",
     "@babel/plugin-syntax-typescript": "^8.1.5",
     "@eslint/js": "^10.0.1",
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "hal-response": "^0.1.5",
+    "helmet": "^8.3.0",
+    "http-status-codes": "^2.3.0",
+    "module-alias": "^2.3.5",
+    "mongoose": "^9.13.2",
+    "yup": "^1.7.1"
   }
 }
